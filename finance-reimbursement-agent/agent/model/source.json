@@ -1,0 +1,6 @@
+{
+  "repository": "mlx-community/Qwen3-4B-4bit",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "base_model": "Qwen/Qwen3-4B",
+  "quantization": "4bit"
+}

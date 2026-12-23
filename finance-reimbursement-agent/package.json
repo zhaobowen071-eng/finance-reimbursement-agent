@@ -1,0 +1,14 @@
+{
+  "name": "finance-reimbursement-agent",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "1.7.5"
+  }
+}

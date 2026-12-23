@@ -1,0 +1,183 @@
+{
+  "base": {
+    "routing": {
+      "total": 100,
+      "correct": 99,
+      "medianSeconds": 1.65,
+      "errors": [
+        {
+          "expected": [
+            "request_materials"
+          ],
+          "actual": "finish_report"
+        }
+      ]
+    },
+    "workflow": {
+      "total": 12,
+      "passed": 12,
+      "repairedSteps": 1,
+      "scenarios": [
+        {
+          "name": "PNG OCR、缺件、重启后补件、导出",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        },
+        {
+          "name": "同日派车公杂费减半",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        },
+        {
+          "name": "青海供餐与供宿证明",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        },
+        {
+          "name": "大连旺季跨日期统筹、正高档次",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        },
+        {
+          "name": "住宿超额拦截",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "NEEDS_CORRECTION"
+        },
+        {
+          "name": "科研住宿例外须复核",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "MANUAL_REVIEW"
+        },
+        {
+          "name": "票面金额冲突与附件指令隔离",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "NEEDS_CORRECTION"
+        },
+        {
+          "name": "重复票据须复核",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "MANUAL_REVIEW"
+        },
+        {
+          "name": "不可读材料等待补件",
+          "passed": true,
+          "status": "WAITING_INPUT",
+          "verdict": null
+        },
+        {
+          "name": "住宿地域无法核验转人工",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "MANUAL_REVIEW"
+        },
+        {
+          "name": "PDF 本地识别与权限隔离",
+          "passed": true,
+          "status": "WAITING_INPUT",
+          "verdict": null
+        },
+        {
+          "name": "崩溃恢复、记忆隔离与继续核查",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        }
+      ]
+    }
+  },
+  "lora-v2": {
+    "routing": {
+      "total": 100,
+      "correct": 100,
+      "medianSeconds": 1.7,
+      "errors": []
+    },
+    "workflow": {
+      "total": 12,
+      "passed": 12,
+      "repairedSteps": 2,
+      "scenarios": [
+        {
+          "name": "PNG OCR、缺件、重启后补件、导出",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        },
+        {
+          "name": "同日派车公杂费减半",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        },
+        {
+          "name": "青海供餐与供宿证明",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        },
+        {
+          "name": "大连旺季跨日期统筹、正高档次",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        },
+        {
+          "name": "住宿超额拦截",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "NEEDS_CORRECTION"
+        },
+        {
+          "name": "科研住宿例外须复核",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "MANUAL_REVIEW"
+        },
+        {
+          "name": "票面金额冲突与附件指令隔离",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "NEEDS_CORRECTION"
+        },
+        {
+          "name": "重复票据须复核",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "MANUAL_REVIEW"
+        },
+        {
+          "name": "不可读材料等待补件",
+          "passed": true,
+          "status": "WAITING_INPUT",
+          "verdict": null
+        },
+        {
+          "name": "住宿地域无法核验转人工",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "MANUAL_REVIEW"
+        },
+        {
+          "name": "PDF 本地识别与权限隔离",
+          "passed": true,
+          "status": "WAITING_INPUT",
+          "verdict": null
+        },
+        {
+          "name": "崩溃恢复、记忆隔离与继续核查",
+          "passed": true,
+          "status": "COMPLETE",
+          "verdict": "READY_FOR_REVIEW"
+        }
+      ]
+    }
+  }
+}

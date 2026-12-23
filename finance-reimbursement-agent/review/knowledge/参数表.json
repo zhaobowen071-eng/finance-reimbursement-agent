@@ -1,0 +1,418 @@
+{
+  "metadata": {
+    "policy_id": "SIM-FIN-2026-01",
+    "title": "财务报销管理制度课程模拟版",
+    "version": "1.0",
+    "status": "simulation_active",
+    "published_on": "2026-10-29",
+    "effective_from": "2000-01-01T00:00:00+08:00",
+    "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "jurisdiction": "仅适用于课程模拟组织及虚构业务",
+    "authority_notice": "课程模拟制度，不是真实企业制度、法律规定或市场价格；本版本的生效区间是模拟业务设定，不代表历史上实际发布或批准。",
+    "execution_notice": "规则索引是检索资料，不是可执行规则引擎；导入文件不会改变现有原型的预审、数据库或权限。"
+  },
+  "parameters": {
+    "daily_submit_days": {
+      "value": 30,
+      "unit": "自然日",
+      "meaning": "非差旅且无借款的日常费用发生次日起提交期限",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-032"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "pending_invoice_days": {
+      "value": 10,
+      "unit": "自然日",
+      "meaning": "首次登记待收票次日起补票期限，不得晚于整体提交截止日",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-031"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "office_daily_limit": {
+      "value": "2000.00",
+      "unit": "人民币元/归属人/事项/自然日",
+      "meaning": "办公用品含税实际费用普通标准",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-026"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "local_actual_domestic": {
+      "value": "200.00",
+      "unit": "人民币元/人/自然日",
+      "meaning": "境内因公市内交通凭票标准，同日不同事项也合并核对",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-027",
+        "FIN-044"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "reception_per_person": {
+      "value": "150.00",
+      "unit": "人民币元/实际用餐人次",
+      "meaning": "业务招待普通人均标准，含税及服务费",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-028"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "reception_event_limit": {
+      "value": "3000.00",
+      "unit": "人民币元/同一招待活动",
+      "meaning": "同一活动各单据与各明细累计上限",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-028"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "other_daily_limit": {
+      "value": "1000.00",
+      "unit": "人民币元/归属人/事项/自然日",
+      "meaning": "其他日常普通标准，另须事前业务批准",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-029"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "large_application_threshold": {
+      "value": "10000.00",
+      "unit": "人民币元/申请",
+      "meaning": "大于此值增加预算负责人审批，不是可以免除其他标准的额度",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-067"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "advance_standard_threshold": {
+      "value": "10000.00",
+      "unit": "人民币元/人/事项",
+      "meaning": "普通借款审批阈值，计算已未结清与在途及拟新增，不是绝对上限",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-049"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "advance_clear_submit_days": {
+      "value": 15,
+      "unit": "自然日",
+      "meaning": "事项结束次日起提交全部核销或还款申请期限",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-032",
+        "FIN-051"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "trip_emergency_workdays": {
+      "value": 5,
+      "unit": "模拟工作日",
+      "meaning": "境内紧急出差开始次日起提交补批申请的期限，批准结果另按处理时效办理",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-034"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "trip_submit_days": {
+      "value": 15,
+      "unit": "自然日",
+      "meaning": "实际返程次日起差旅费用提交期限",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-032",
+        "FIN-040"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "hotel_city_tier1": {
+      "value": [
+        "北京",
+        "上海",
+        "广州",
+        "深圳",
+        "杭州"
+      ],
+      "unit": "城市集合",
+      "meaning": "境内住宿第一档城市，以实际入住城市判定",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-041"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "hotel_domestic_tier1": {
+      "value": "500.00",
+      "unit": "人民币元/间/晚",
+      "meaning": "第一档城市住宿含税房费普通上限",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-041"
+      ],
+      "origin": "沿用既有北京住宿演示标准"
+    },
+    "hotel_domestic_other": {
+      "value": "400.00",
+      "unit": "人民币元/间/晚",
+      "meaning": "其他境内城市住宿含税房费普通上限",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-041"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "hotel_overseas": {
+      "value": "900.00",
+      "unit": "折人民币元/间/晚",
+      "meaning": "境外住宿普通上限，境外出差仍需事前特批",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-041"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "meal_domestic": {
+      "value": "100.00",
+      "unit": "人民币元/人/自然日",
+      "meaning": "境内差旅餐补全额基准",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-042",
+        "FIN-043",
+        "FIN-045"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "meal_overseas": {
+      "value": "200.00",
+      "unit": "人民币元/人/自然日",
+      "meaning": "境外差旅餐补全额基准",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-042",
+        "FIN-043",
+        "FIN-045"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "meal_full_hours": {
+      "value": 8,
+      "unit": "小时/自然日",
+      "meaning": "常驻地外实际因公时长达到此数按全额",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-042"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "meal_half_hours": {
+      "value": 4,
+      "unit": "小时/自然日",
+      "meaning": "达到此数但不足全额时长按半额；不足此数无餐补",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-042"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "meal_deduction_ratios": {
+      "value": {
+        "早餐": "0.20",
+        "午餐": "0.40",
+        "晚餐": "0.40"
+      },
+      "unit": "每日全额餐补基准比例",
+      "meaning": "已提供或另行报销的相应餐食扣减，最低为零",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-043"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "local_actual_overseas": {
+      "value": "300.00",
+      "unit": "折人民币元/人/自然日",
+      "meaning": "境外差旅市内交通凭票标准",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-044"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "local_fixed_domestic": {
+      "value": "30.00",
+      "unit": "人民币元/人/自然日",
+      "meaning": "境内差旅市内交通定额，与同日凭票二选一",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-044",
+        "FIN-045"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "local_fixed_overseas": {
+      "value": "60.00",
+      "unit": "人民币元/人/自然日",
+      "meaning": "境外差旅市内交通定额，与同日凭票二选一",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-044",
+        "FIN-045"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "fx_rates": {
+      "value": {
+        "USD": "7.20",
+        "EUR": "7.80",
+        "HKD": "0.92"
+      },
+      "unit": "人民币元/原币1单位",
+      "meaning": "仅本模拟有效区间内的固定演示汇率，绝非市场汇率或实际财务牌价",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-046",
+        "FIN-047"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "fx_rounding": {
+      "value": "ROUND_HALF_UP",
+      "unit": "逐条费用折算至人民币0.01元",
+      "meaning": "先核定原币认可额，再按模拟汇率逐条折算，最后相加",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-047"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "finance_review_workdays": {
+      "value": 3,
+      "unit": "模拟工作日",
+      "meaning": "材料齐全并到达相应处理人员次日起的目标处理时限",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-071"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "repayment_confirm_workdays": {
+      "value": 2,
+      "unit": "模拟工作日",
+      "meaning": "收到还款核对申请次日起的目标确认时限，不触发自动到账",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-071"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    },
+    "data_retention_months": {
+      "value": 12,
+      "unit": "课程项目结项后月数",
+      "meaning": "本模拟项目业务资料最低保留期限，不代表真实法定会计档案期限",
+      "policy_id": "SIM-FIN-2026-01",
+      "policy_version": "1.0",
+      "effective_from": "2000-01-01T00:00:00+08:00",
+      "effective_to_exclusive": "2027-01-01T00:00:00+08:00",
+      "source_clause_ids": [
+        "FIN-008"
+      ],
+      "origin": "本次拟定的课程模拟参数"
+    }
+  }
+}
